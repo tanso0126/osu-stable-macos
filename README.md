@@ -1,5 +1,7 @@
 # osu!stable on macOS
 
+**English** · [한국어](README_KO.md) · [中文](README_ZH.md) · [日本語](README_JA.md)
+
 Sets up **osu!stable** in a CrossOver bottle on macOS — including the parts that
 are easy to get wrong: the .NET runtime, CJK font fallback, a proper `.app`
 bundle, and `.osz` file association.
@@ -14,28 +16,6 @@ cd osu-stable-macos
 
 Then launch **osu!stable** from Launchpad or Spotlight.
 
----
-
-## Why bother?
-
-osu!lazer runs natively on macOS, and for most people that is the right answer.
-But lazer only reproduces *gameplay* skinning — song select, the results screen,
-menu graphics and UI sounds are lazer's own and legacy skins cannot touch them.
-If you want a skin exactly as its author drew it, you need stable, and stable is
-Windows-only.
-
-The usual options have aged badly:
-
-| Project | Status |
-| --- | --- |
-| [ppy/osu-wine](https://github.com/ppy/osu-wine) | last commit **2018**, Wineskin + XQuartz, Intel only |
-| [Whisky](https://github.com/Whisky-App/Whisky) | discontinued **April 2025** |
-| [Techno-coder/osu-macOS-Agent](https://github.com/Techno-coder/osu-macOS-Agent) | last commit 2021, diagnostics only |
-| [aidswidjaja/osu-mac](https://github.com/aidswidjaja/osu-mac) | Wineskin docs, 2023 |
-| [osu-winello](https://github.com/NelloKudo/osu-winello) | actively maintained, but **Linux only** |
-
-This repo covers the CrossOver path on current macOS, and documents the traps
-that cost real time — see **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**.
 
 ## Requirements
 
