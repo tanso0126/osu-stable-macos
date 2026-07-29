@@ -43,7 +43,7 @@ cd osu-stable-macos
 
 ## うまくいかないときは
 
-**[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** を見てください。
+**[docs/TROUBLESHOOTING_JA.md](docs/TROUBLESHOOTING_JA.md)** を見てください。
 
 ## 知っておくとよいこと
 

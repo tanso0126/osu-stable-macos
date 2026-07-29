@@ -1,5 +1,7 @@
 # Troubleshooting
 
+**English** · [한국어](TROUBLESHOOTING_KO.md) · [中文](TROUBLESHOOTING_ZH.md) · [日本語](TROUBLESHOOTING_JA.md)
+
 Every item here is something that actually happened while getting osu!stable
 running on an Apple Silicon Mac with CrossOver 25.0.1. Each one lists the
 symptom, the cause, and the fix, so you can recognise it quickly.

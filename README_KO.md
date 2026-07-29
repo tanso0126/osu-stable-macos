@@ -42,7 +42,7 @@ cd osu-stable-macos
 
 ## 잘 안 되면
 
-**[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** 를 보세요.
+**[docs/TROUBLESHOOTING_KO.md](docs/TROUBLESHOOTING_KO.md)** 를 보세요.
 
 ## 알아둘 것
 

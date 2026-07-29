@@ -41,7 +41,7 @@ cd osu-stable-macos
 
 ## 遇到问题
 
-请看 **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**。
+请看 **[docs/TROUBLESHOOTING_ZH.md](docs/TROUBLESHOOTING_ZH.md)**。
 
 ## 需要知道
 
