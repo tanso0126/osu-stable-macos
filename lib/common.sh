@@ -8,7 +8,10 @@ CX_APP="${CX_APP:-/Applications/CrossOver.app}"
 CX="$CX_APP/Contents/SharedSupport/CrossOver"
 BOTTLE_NAME="${BOTTLE_NAME:-osu}"
 BOTTLE="$HOME/Library/Application Support/CrossOver/Bottles/$BOTTLE_NAME"
+# Consumed by the scripts that source this file, not by common.sh itself.
+# shellcheck disable=SC2034
 GAME_DIR="$BOTTLE/drive_c/osu!"
+# shellcheck disable=SC2034
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/osu-stable-macos"
 
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then

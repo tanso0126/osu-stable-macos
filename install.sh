@@ -54,7 +54,7 @@ if [ "$LANG_PACK" = "auto" ]; then
         ko*|*ko_KR*) LANG_PACK=ko ;;
         ja*|*ja_JP*) LANG_PACK=ja ;;
         zh*|*zh_CN*|*zh_TW*) LANG_PACK=zh ;;
-        *) LANG_PACK=$(/usr/bin/defaults read -g AppleLocale 2>/dev/null | cut -c1-2 | tr 'A-Z' 'a-z')
+        *) LANG_PACK=$(/usr/bin/defaults read -g AppleLocale 2>/dev/null | cut -c1-2 | tr '[:upper:]' '[:lower:]')
            case "$LANG_PACK" in ko|ja|zh) ;; *) LANG_PACK=none ;; esac ;;
     esac
 fi
