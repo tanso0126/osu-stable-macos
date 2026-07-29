@@ -6,6 +6,9 @@
 
 中文、日文、韩文的歌曲名都能正常显示，`.osz` 谱面文件双击即可打开。
 
+> 相比在 Mac 上原生运行的 osu!lazer，输入延迟会稍高一些。认真打的话 lazer 更合适；
+> stable 适合用来玩 lazer 无法完整呈现的皮肤。
+
 已在 macOS 26（Apple Silicon）+ CrossOver 25.0.1 上测试。
 
 ## 需要准备
@@ -42,12 +45,6 @@ cd osu-stable-macos
 ## 遇到问题
 
 请看 **[docs/TROUBLESHOOTING_ZH.md](docs/TROUBLESHOOTING_ZH.md)**。
-
-## 需要知道
-
-- 相比在 Mac 上原生运行的 osu!lazer，输入延迟会稍高一些。认真打的话 lazer 更合适；
-  stable 适合用来玩 lazer 无法完整呈现的皮肤。
-- 要手动改配置文件时，请先退出 osu!。游戏退出时会覆盖该文件。
 
 ## 许可
 

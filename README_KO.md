@@ -7,6 +7,10 @@ CrossOver 를 이용해 맥에 **osu!stable** 을 설치합니다.
 한국어·일본어·중국어 곡 제목이 깨지지 않고 제대로 나오며, `.osz` 비트맵 파일을
 더블클릭하면 바로 열립니다.
 
+> 맥에서 그대로 돌아가는 osu!lazer 보다 입력 지연이 조금 있습니다. 실력을 겨루는
+> 플레이라면 lazer 가 낫고, stable 은 lazer 가 다 표현하지 못하는 스킨을 쓰고
+> 싶을 때 쓰는 쪽입니다.
+
 macOS 26 (Apple Silicon) + CrossOver 25.0.1 에서 테스트했습니다.
 
 ## 필요한 것
@@ -43,14 +47,6 @@ cd osu-stable-macos
 ## 잘 안 되면
 
 **[docs/TROUBLESHOOTING_KO.md](docs/TROUBLESHOOTING_KO.md)** 를 보세요.
-
-## 알아둘 것
-
-- 맥에서 그대로 돌아가는 osu!lazer 보다 입력 지연이 조금 있습니다. 실력을 겨루는
-  플레이라면 lazer 가 낫고, stable 은 lazer 가 다 표현하지 못하는 스킨을 쓰고
-  싶을 때 쓰는 쪽입니다.
-- 설정 파일을 직접 고칠 때는 osu! 를 먼저 종료하세요. 게임이 종료할 때 파일을
-  덮어씁니다.
 
 ## 라이선스
 

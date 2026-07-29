@@ -7,6 +7,10 @@ Installs **osu!stable** on your Mac using CrossOver.
 Korean, Japanese and Chinese song titles show up properly, and `.osz` beatmap
 files open with a double-click.
 
+> Input lag is a little higher than osu!lazer, which runs natively on macOS.
+> For serious play lazer is the better choice; stable is for skins that lazer
+> can't fully use.
+
 Tested on macOS 26 (Apple Silicon) with CrossOver 25.0.1.
 
 ## What you need
@@ -44,13 +48,6 @@ Safe to run again if something fails — it picks up where it left off.
 ## Something not working?
 
 See **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**.
-
-## Worth knowing
-
-- Input lag is a little higher than osu!lazer, which runs natively on macOS.
-  For serious play lazer is the better choice; stable is for skins that lazer
-  can't fully use.
-- Close osu! before editing its config file. The game overwrites it on exit.
 
 ## Licence
 
