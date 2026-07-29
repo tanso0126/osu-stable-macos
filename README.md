@@ -2,11 +2,20 @@
 
 **English** · [한국어](README_KO.md) · [中文](README_ZH.md) · [日本語](README_JA.md)
 
-Sets up **osu!stable** in a CrossOver bottle on macOS — including the parts that
-are easy to get wrong: the .NET runtime, CJK font fallback, a proper `.app`
-bundle, and `.osz` file association.
+Installs **osu!stable** on your Mac using CrossOver.
+
+Korean, Japanese and Chinese song titles show up properly, and `.osz` beatmap
+files open with a double-click.
 
 Tested on macOS 26 (Apple Silicon) with CrossOver 25.0.1.
+
+## What you need
+
+- macOS 11 or newer
+- **[CrossOver](https://www.codeweavers.com/crossover)** — a paid app with a
+  14-day free trial
+
+## Install
 
 ```sh
 git clone https://github.com/tanso0126/osu-stable-macos
@@ -14,97 +23,38 @@ cd osu-stable-macos
 ./install.sh
 ```
 
-Then launch **osu!stable** from Launchpad or Spotlight.
+Takes 20–30 minutes, mostly downloading. Leave it running.
 
+When it's done, open **osu!stable** from Launchpad or Spotlight.
 
-## Requirements
+## Options
 
-- macOS 11 or newer, Intel or Apple Silicon
-- **[CrossOver](https://www.codeweavers.com/crossover)** — paid, 14-day trial.
-  Version 24+ recommended on Apple Silicon.
-- Python 3 (ships with macOS). `fontTools` and `Pillow` are installed on demand.
-
-CrossOver is a commercial product. This project is not affiliated with
-CodeWeavers or ppy.
-
-## What the installer does
-
-| Step | Notes |
-| --- | --- |
-| Create the bottle | via `cxbottle`, because the CrossOver 25.x GUI can deadlock in `revealNewBottle` |
-| Install osu! | runs the official `osu!install.exe`, which downloads the game |
-| Install .NET 4.8 | osu!stable crashes on the bundled wine-mono |
-| Pin CJK fonts | rewrites font family names so Wine's fallback chain resolves them |
-| Build the `.app` | AppleScript applet, icon extracted from `osu!.exe` |
-| Register file types | `.osz` / `.osk` / `.osr` open with osu!stable |
-
-Everything is idempotent — re-running skips work that is already done.
-
-### Options
+Most people don't need any of these.
 
 ```
-./install.sh --lang ko          # CJK font pack: ko | ja | zh | none (default: auto)
-./install.sh --bottle myosu     # bottle name (default: osu)
-./install.sh --installer ./osu!install.exe
-./install.sh --no-app           # skip the .app bundle
-./install.sh --no-fonts         # skip font setup
-./install.sh -y                 # don't prompt
+./install.sh --lang ja      # song title language: ko, ja, zh, or none
+                            # (taken from your Mac's language by default)
+./install.sh --no-fonts     # skip the font setup
+./install.sh --no-app       # don't create the app icon
+./install.sh -y             # don't ask anything, just install
 ```
 
-## Highlights
+Safe to run again if something fails — it picks up where it left off.
 
-**Never touches the CrossOver GUI.** Bottle creation, installation and launching
-all go through `cxbottle` and `wineloader` directly. The UI code path that
-deadlocks is never entered.
+## Something not working?
 
-**CJK text stays put.** A fresh bottle has an empty `windows/Fonts` and borrows
-glyphs from macOS. Wine registers every font in `~/Library/Fonts`, so Korean can
-land on a random display face — and pick a *different* one after a restart. The
-installer writes real fonts into the bottle whose internal family names have been
-rewritten to `Gulim` / `MS Gothic` / `SimSun`, the names Wine's fallback chain
-actually asks for, and removes CrossOver's redirections.
+See **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**.
 
-**File association really works.** macOS delivers opened files to an app as an
-Apple Event, not as `argv`, so a shell-script bundle silently ignores them. The
-bundle here is an AppleScript applet with a real `on open` handler.
+## Worth knowing
 
-## Migrating from osu!lazer
-
-lazer stores every file under its content hash, so copying `files/` on its own is
-useless. The scripts in `tools/lazer-migrate/` read `client.realm` to recover the
-filename↔hash mapping, rebuild real `Songs/` folders, and translate scores into
-`scores.db`.
-
-```sh
-cd tools/lazer-migrate
-npm install
-node export-beatmaps.js --dry     # preview
-node export-beatmaps.js
-node export-scores.js
-```
-
-Quit both games first. Then press <kbd>F5</kbd> at song select to rescan.
-
-Caveats:
-
-- Scores map cleanly for **mania** (both games use a 1,000,000 scale and the
-  judgements correspond 1:1). Other rulesets are approximate.
-- Mods with no stable equivalent are dropped: `CL` `DC` `HO` `IN` `WU`.
-- Replay files are copied, but lazer replays will not play back correctly in
-  stable — they are there so the score list is populated.
-- `scores.db` is backed up to `scores.db.bak` before writing.
-
-## Known limitations
-
-- Input latency is higher than native osu!lazer. If you play competitively,
-  lazer is the better client; use stable for skins.
-- Multiplayer works, but is untested here at any scale.
-- CrossOver's own GUI may still misbehave on 25.x — that is upstream.
+- Input lag is a little higher than osu!lazer, which runs natively on macOS.
+  For serious play lazer is the better choice; stable is for skins that lazer
+  can't fully use.
+- Close osu! before editing its config file. The game overwrites it on exit.
 
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
 
-osu! is © ppy Pty Ltd. CrossOver is © CodeWeavers. Noto fonts are licensed under
-the SIL Open Font License and are downloaded at install time, not redistributed
-here.
+osu! is © ppy Pty Ltd. CrossOver is © CodeWeavers. This project is not
+affiliated with either.

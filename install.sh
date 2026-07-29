@@ -93,6 +93,5 @@ cat <<EOF
   Notes
     * Don't use the CrossOver GUI for this bottle — see docs/TROUBLESHOOTING.md
     * Close osu! before editing osu!.<user>.cfg; it rewrites the file on exit
-    * Coming from osu!lazer? tools/lazer-migrate/ moves beatmaps and scores
 
 EOF

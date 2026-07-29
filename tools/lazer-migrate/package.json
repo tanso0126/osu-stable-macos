@@ -1,8 +1,0 @@
-{
-  "name": "osu-lazer-migrate",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Move beatmaps and scores from osu!lazer into an osu!stable install",
-  "license": "MIT",
-  "dependencies": { "realm": "^12.0.0" }
-}
